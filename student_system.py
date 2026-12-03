@@ -1,15 +1,47 @@
-
 students = []
+
+
+
+def get_number(message):
+    while True:
+        try:
+            return int(input(message))
+        except ValueError:
+            print("Please type a number")
+
+
+
+def save_students():
+    with open("students.txt", "w") as file:
+        for student in students:
+            m = student["marks"]
+            file.write(f'{student["name"]},{student["age"]},{m[0]},{m[1]},{m[2]}\n')
+
+
+
+def load_students():
+    try:
+        with open("students.txt", "r") as file:
+            for line in file:
+                parts = line.strip().split(",")
+                student = {
+                    "name": parts[0],
+                    "age": int(parts[1]),
+                    "marks": (int(parts[2]), int(parts[3]), int(parts[4]))
+                }
+                students.append(student)
+    except FileNotFoundError:
+        pass
 
 
 def add_student():
     name = input("Enter student name: ")
-    age = int(input("Enter student age: "))
+    age = get_number("Enter student age: ")        
 
     marks = []
 
     for i in range(3):
-        mark = int(input("Enter subject marks: "))
+        mark = get_number("Enter subject marks: ")  
         marks.append(mark)
 
     student = {
@@ -19,7 +51,7 @@ def add_student():
     }
 
     students.append(student)
-
+    save_students()                               
     print("Student added successfully!")
 
 
@@ -59,6 +91,8 @@ def calculate_average():
         print(student["name"], "Average:", average)
 
 
+load_students()                                   
+
 while True:
 
     print("\n===== STUDENT INFORMATION SYSTEM =====")
@@ -87,4 +121,4 @@ while True:
         break
 
     else:
-        print("Invalid choice!")
+                        print("Invalid choice!")
