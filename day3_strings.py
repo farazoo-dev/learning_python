@@ -10,3 +10,4 @@ name = "python programming"
 print(name.upper())
 print(name.replace("python", "Java"))
 print(name[0])
+print(name)

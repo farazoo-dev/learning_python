@@ -1,3 +1,5 @@
+import json
+
 students = []
 
 
@@ -12,27 +14,18 @@ def get_number(message):
 
 
 def save_students():
-    with open("students.txt", "w") as file:
-        for student in students:
-            m = student["marks"]
-            file.write(f'{student["name"]},{student["age"]},{m[0]},{m[1]},{m[2]}\n')
+    with open("students.json", "w") as file:
+        json.dump(students, file)
 
 
 
 def load_students():
+    global students
     try:
-        with open("students.txt", "r") as file:
-            for line in file:
-                parts = line.strip().split(",")
-                student = {
-                    "name": parts[0],
-                    "age": int(parts[1]),
-                    "marks": (int(parts[2]), int(parts[3]), int(parts[4]))
-                }
-                students.append(student)
+        with open("students.json", "r") as file:
+            students = json.load(file)
     except FileNotFoundError:
         pass
-
 
 def add_student():
     name = input("Enter student name: ")
