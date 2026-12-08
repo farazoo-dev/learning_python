@@ -3,7 +3,7 @@ import json
 students = []
 
 
-# NEW: the blueprint for every student
+
 class Student:
     def __init__(self, name, age, marks):
         self.name = name
@@ -31,7 +31,6 @@ def get_number(message):
             print("Please type a number")
 
 
-# CHANGED: turns each student object into a dictionary before saving
 def save_students():
     data = []
     for s in students:
@@ -41,8 +40,6 @@ def save_students():
         json.dump(data, file)
 
 
-# CHANGED: rebuilds Student objects from the saved dictionaries
-# (no "global" needed anymore, because append doesn't replace the list)
 def load_students():
     try:
         with open("students.json", "r") as file:
@@ -55,7 +52,7 @@ def load_students():
         pass
 
 
-# CHANGED: builds a Student object instead of a dictionary
+
 def add_student():
     name = input("Enter student name: ")
     age = get_number("Enter student age: ")
@@ -72,7 +69,7 @@ def add_student():
     print("Student added successfully!")
 
 
-# CHANGED: each student shows itself
+
 def view_students():
     if len(students) == 0:
         print("No students found.")
@@ -81,7 +78,7 @@ def view_students():
             s.show()
 
 
-# CHANGED: uses s.name and s.show()
+
 def search_student():
     search_name = input("Enter student name to search: ")
 
@@ -94,7 +91,7 @@ def search_student():
     print("Student not found.")
 
 
-# CHANGED: uses the average() method
+
 def calculate_average():
     if len(students) == 0:
         print("No students available.")
