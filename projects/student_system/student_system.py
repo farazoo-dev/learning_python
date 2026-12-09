@@ -33,8 +33,7 @@ def get_number(message):
 
 def save_students():
     data = []
-    for s in students:
-        data.append(s.to_dict())
+    data = [s.to_dict() for s in students]
 
     with open("students.json", "w") as file:
         json.dump(data, file)

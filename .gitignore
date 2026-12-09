@@ -1,0 +1,5 @@
+__pycache__/
+tempCodeRunnerFile.py
+*.txt
+students.json
+names.json
