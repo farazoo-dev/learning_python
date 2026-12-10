@@ -4,6 +4,25 @@ students = []
 
 
 
+class Student:
+    def __init__(self, name, age, marks):
+        self.name = name
+        self.age = age
+        self.marks = marks
+
+    def average(self):
+        return sum(self.marks) / len(self.marks)
+
+    def show(self):
+        print("\nName:", self.name)
+        print("Age:", self.age)
+        print("Marks:", self.marks)
+        print("Average:", self.average())
+
+    def to_dict(self):
+        return {"name": self.name, "age": self.age, "marks": self.marks}
+
+
 def get_number(message):
     while True:
         try:
@@ -12,64 +31,64 @@ def get_number(message):
             print("Please type a number")
 
 
-
 def save_students():
-    with open("students.json", "w") as file:
-        json.dump(students, file)
+    data = []
+    data = [s.to_dict() for s in students]
 
+    with open("students.json", "w") as file:
+        json.dump(data, file)
 
 
 def load_students():
-    global students
     try:
         with open("students.json", "r") as file:
-            students = json.load(file)
+            data = json.load(file)
+
+        for item in data:
+            s = Student(item["name"], item["age"], item["marks"])
+            students.append(s)
     except FileNotFoundError:
         pass
 
+
+
 def add_student():
     name = input("Enter student name: ")
-    age = get_number("Enter student age: ")        
+    age = get_number("Enter student age: ")
 
     marks = []
 
     for i in range(3):
-        mark = get_number("Enter subject marks: ")  
+        mark = get_number("Enter subject marks: ")
         marks.append(mark)
 
-    student = {
-        "name": name,
-        "age": age,
-        "marks": tuple(marks)
-    }
-
-    students.append(student)
-    save_students()                               
+    s = Student(name, age, marks)
+    students.append(s)
+    save_students()
     print("Student added successfully!")
+
 
 
 def view_students():
     if len(students) == 0:
         print("No students found.")
     else:
-        for student in students:
-            print("\nName:", student["name"])
-            print("Age:", student["age"])
-            print("Marks:", student["marks"])
+        for s in students:
+            s.show()
+
 
 
 def search_student():
     search_name = input("Enter student name to search: ")
 
-    for student in students:
-        if student["name"].lower() == search_name.lower():
+    for s in students:
+        if s.name.lower() == search_name.lower():
             print("Student found!")
-            print("Name:", student["name"])
-            print("Age:", student["age"])
-            print("Marks:", student["marks"])
+            s.show()
             return
 
     print("Student not found.")
+
 
 
 def calculate_average():
@@ -77,14 +96,11 @@ def calculate_average():
         print("No students available.")
         return
 
-    for student in students:
-        marks = student["marks"]
-        average = sum(marks) / len(marks)
-
-        print(student["name"], "Average:", average)
+    for s in students:
+        print(s.name, "Average:", s.average())
 
 
-load_students()                                   
+load_students()
 
 while True:
 
@@ -114,4 +130,4 @@ while True:
         break
 
     else:
-                        print("Invalid choice!")
+        print("Invalid choice!")

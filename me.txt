@@ -1,2 +1,0 @@
-name=faraz ahmed
-age=22
