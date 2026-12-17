@@ -4,7 +4,7 @@ print(name.upper())
 print(name.lower())
 print(name.title())
 print(len(name))
-print(name.replace("faraz", "farazoo"))
+print(name.replace(name, "farazoo"))
 name = "python programming"
 
 print(name.upper())
